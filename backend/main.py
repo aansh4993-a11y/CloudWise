@@ -11,22 +11,30 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.include_router(advisor_router)
-app.include_router(calculator_router)
-app.include_router(comparison_router)
+# Allowed frontend domains
 
+allowed_origins = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:5175",
+    "https://cloud-wise-delta.vercel.app"
+]
+
+# CORS configuration
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "http://localhost:5175"
-],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
+# API routes
+
+app.include_router(advisor_router)
+app.include_router(calculator_router)
+app.include_router(comparison_router)
 
 
 @app.get("/")
@@ -44,5 +52,8 @@ def health():
         "status": "healthy",
         "roll_no": "2500321530028",
         "problem": "CloudWise",
-        "commit": os.getenv("RENDER_GIT_COMMIT", "local-development")
+        "commit": os.getenv(
+            "RENDER_GIT_COMMIT",
+            "local-development"
+        )
     }
