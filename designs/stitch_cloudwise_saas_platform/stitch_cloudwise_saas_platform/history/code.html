@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — CloudWise</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#0369A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F2FE',
+        'on-secondary-container': '#0C4A6E',
+        'surface': '#F8FAFC',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="hidden lg:flex lg:w-60 lg:shrink-0 flex-col justify-between bg-surface-container-low border-r border-outline-variant min-h-[1024px] p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center border border-primary-accent">
+            <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">cloud_done</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">CloudWise</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enterprise FinOps</span>
+          </div>
+        </a>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../cloud-advisor/CloudAdvisor.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cloud Advisor</span>
+          </a>
+          <a href="../cost-calculator/CostCalculator.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cost Calculator</span>
+          </a>
+          <a href="../provider-comparison/ProviderComparison.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Provider Comparison</span>
+          </a>
+          <a href="../history-page/HistoryPage.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-primary-container text-on-primary-container border border-primary-accent/40">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../settings-page/SettingsPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm px-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">ER</span>
+        </div>
+        <div class="min-w-0 flex flex-col">
+          <span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Elena Rostova</span>
+          <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">elena@acmecloud.io</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface-container-low border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">History</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant" data-design-text-token="mono-sm">USD ($)</span>
+          <a href="../settings-page/SettingsPage.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+            <span class="hidden sm:inline font-label text-label-md" data-design-text-token="label-md">Elena Rostova</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Saved Assessments &amp; Estimates</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Review, inspect, or remove past cloud advisor recommendations and cost calculator snapshots.
+            </p>
+          </div>
+          <a href="../cloud-advisor/CloudAdvisor.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-primary text-on-primary border border-primary-accent hover:bg-primary-accent transition-colors duration-state-change self-start">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">New Assessment</span>
+          </a>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col md:flex-row items-stretch md:items-center gap-gutter-md">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="history-search" type="search" placeholder="Search by workload name or provider..." class="w-full rounded bg-surface-container-low border border-outline pl-10 pr-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <select id="filter-model" aria-label="Filter by service model" class="rounded bg-surface-container-low border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Models</option>
+            <option value="PaaS">PaaS</option>
+            <option value="IaaS">IaaS</option>
+            <option value="SaaS">SaaS</option>
+          </select>
+
+          <select id="filter-provider" aria-label="Filter by provider" class="rounded bg-surface-container-low border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Providers</option>
+            <option value="AWS">AWS</option>
+            <option value="Microsoft Azure">Microsoft Azure</option>
+            <option value="Google Cloud">Google Cloud</option>
+          </select>
+        </section>
+
+        <!-- History Table -->
+        <section id="history-table-wrap" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Date</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Workload</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Service Model</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Provider</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right"><span data-design-text-token="label-md">Estimated Cost</span></th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right"><span data-design-text-token="label-md">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody" class="divide-y divide-outline-variant">
+              <tr data-model="PaaS" data-provider="AWS" class="history-row hover:bg-surface-container-high/50 transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">Dec 18, 2026</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Customer Analytics API</td>
+                <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary-accent/30 font-label text-label-sm">PaaS</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">AWS</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums">$1,280.00 / mo</td>
+                <td class="px-4 py-3.5 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <a href="../cloud-advisor/CloudAdvisor.html" class="px-2.5 py-1 rounded text-on-primary-container bg-surface-container-high border border-outline hover:border-primary-accent font-label text-label-md">View Details</a>
+                    <button type="button" class="delete-row-btn px-2.5 py-1 rounded bg-error-container text-on-error-container border border-error/40 hover:bg-error hover:text-on-error font-label text-label-md">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-model="IaaS" data-provider="Google Cloud" class="history-row hover:bg-surface-container-high/50 transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">Dec 15, 2026</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">ML Inference Cluster</td>
+                <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-sm">IaaS</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Google Cloud</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums">$1,140.00 / mo</td>
+                <td class="px-4 py-3.5 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <a href="../cost-calculator/CostCalculator.html" class="px-2.5 py-1 rounded text-on-primary-container bg-surface-container-high border border-outline hover:border-primary-accent font-label text-label-md">View Details</a>
+                    <button type="button" class="delete-row-btn px-2.5 py-1 rounded bg-error-container text-on-error-container border border-error/40 hover:bg-error hover:text-on-error font-label text-label-md">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-model="SaaS" data-provider="Microsoft Azure" class="history-row hover:bg-surface-container-high/50 transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">Dec 11, 2026</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Internal CRM &amp; Ticketing</td>
+                <td class="px-4 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success/30 font-label text-label-sm">SaaS</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface">Microsoft Azure</td>
+                <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface text-right tabular-nums">$420.00 / mo</td>
+                <td class="px-4 py-3.5 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <a href="../cloud-advisor/CloudAdvisor.html" class="px-2.5 py-1 rounded text-on-primary-container bg-surface-container-high border border-outline hover:border-primary-accent font-label text-label-md">View Details</a>
+                    <button type="button" class="delete-row-btn px-2.5 py-1 rounded bg-error-container text-on-error-container border border-error/40 hover:bg-error hover:text-on-error font-label text-label-md">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Empty-State Design (Shown when filters match 0 rows or all rows are deleted) -->
+        <section id="history-empty-state" hidden class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md py-section">
+          <div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-sm" aria-hidden="true">folder_open</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">No matching assessments found</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Try clearing your search filters, or run a new Cloud Advisor assessment to save your first recommendation.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="reset-filters-btn" type="button" class="px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline hover:border-primary-accent font-label text-label-md">Reset Filters</button>
+            <a href="../cloud-advisor/CloudAdvisor.html" class="px-4 py-2 rounded bg-primary text-on-primary border border-primary-accent hover:bg-primary-accent font-label text-label-md">Run Cloud Advisor</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Drawer -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <aside class="relative z-10 w-64 bg-surface-container-low border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <span class="font-headline text-title-md text-on-surface">CloudWise</span>
+          <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="p-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Overview</a>
+          <a href="../cloud-advisor/CloudAdvisor.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Cloud Advisor</a>
+          <a href="../cost-calculator/CostCalculator.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Cost Calculator</a>
+          <a href="../provider-comparison/ProviderComparison.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Provider Comparison</a>
+          <a href="../history-page/HistoryPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-primary-container text-on-primary-container">History</a>
+          <a href="../settings-page/SettingsPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Settings</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('mobile-nav-toggle');
+      var closeBtn = document.getElementById('mobile-nav-close');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      var drawer = document.getElementById('mobile-drawer');
+      if (openBtn && drawer) {
+        openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+        backdrop.addEventListener('click', function () { drawer.hidden = true; });
+      }
+
+      var searchInput = document.getElementById('history-search');
+      var modelSelect = document.getElementById('filter-model');
+      var providerSelect = document.getElementById('filter-provider');
+      var tableWrap = document.getElementById('history-table-wrap');
+      var emptyState = document.getElementById('history-empty-state');
+
+      function applyFilters() {
+        var q = searchInput.value.toLowerCase().trim();
+        var model = modelSelect.value;
+        var provider = providerSelect.value;
+        var rows = document.querySelectorAll('.history-row');
+        var visibleCount = 0;
+
+        rows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var rModel = row.getAttribute('data-model');
+          var rProvider = row.getAttribute('data-provider');
+          var show = (!q || text.indexOf(q) !== -1) && (model === 'all' || rModel === model) && (provider === 'all' || rProvider === provider);
+          row.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        tableWrap.hidden = visibleCount === 0;
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      modelSelect.addEventListener('change', applyFilters);
+      providerSelect.addEventListener('change', applyFilters);
+
+      document.querySelectorAll('.delete-row-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          if (row) row.remove();
+          applyFilters();
+        });
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        searchInput.value = '';
+        modelSelect.value = 'all';
+        providerSelect.value = 'all';
+        applyFilters();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provider Comparison — CloudWise</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#0369A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F2FE',
+        'on-secondary-container': '#0C4A6E',
+        'surface': '#F8FAFC',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="hidden lg:flex lg:w-60 lg:shrink-0 flex-col justify-between bg-surface-container-low border-r border-outline-variant min-h-[1024px] p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-1">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center border border-primary-accent">
+            <span class="material-symbols-outlined text-on-primary text-title-md" aria-hidden="true">cloud_done</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">CloudWise</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enterprise FinOps</span>
+          </div>
+        </a>
+
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../cloud-advisor/CloudAdvisor.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cloud Advisor</span>
+          </a>
+          <a href="../cost-calculator/CostCalculator.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cost Calculator</span>
+          </a>
+          <a href="../provider-comparison/ProviderComparison.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-primary-container text-on-primary-container border border-primary-accent/40">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Provider Comparison</span>
+          </a>
+          <a href="../history-page/HistoryPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">History</span>
+          </a>
+          <a href="../settings-page/SettingsPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-sm px-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">ER</span>
+        </div>
+        <div class="min-w-0 flex flex-col">
+          <span class="font-label text-label-md text-on-surface truncate" data-design-text-token="label-md">Elena Rostova</span>
+          <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">elena@acmecloud.io</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface-container-low border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Provider Comparison</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant" data-design-text-token="mono-sm">USD ($)</span>
+          <a href="../settings-page/SettingsPage.html" class="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+            <span class="hidden sm:inline font-label text-label-md" data-design-text-token="label-md">Elena Rostova</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Header & Requirement Filter -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Cloud Provider Benchmark</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Compare AWS, Microsoft Azure, and Google Cloud against your selected workload requirements.
+            </p>
+          </div>
+          <label class="flex flex-col gap-gutter-xs w-full md:w-72">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Active Requirement Profile</span>
+            <select id="profile-selector" class="w-full rounded bg-surface-container border border-outline px-3.5 py-2 text-body-md text-on-surface focus:border-primary-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="aws" selected>PaaS Web App &amp; Managed DB (~$1,500/mo)</option>
+              <option value="azure">Enterprise .NET &amp; Hybrid AD (~$1,800/mo)</option>
+              <option value="gcp">Kubernetes &amp; ML Inference (~$1,200/mo)</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Three Provider Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- AWS Card (Highlighted by default) -->
+          <article id="card-aws" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border-2 border-success/60 rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Amazon Web Services</h2>
+                <span id="badge-aws" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success/30" data-design-text-token="label-sm">Best Match · 94%</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Deepest managed PaaS catalog (App Runner, ECS Fargate, RDS Aurora) with mature multi-AZ reliability.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">~$1,280 / mo*</span>
+              <a href="../cost-calculator/CostCalculator.html" class="px-3 py-1.5 rounded bg-primary text-on-primary border border-primary-accent hover:bg-primary-accent font-label text-label-md transition-colors duration-state-change">Model in Calculator</a>
+            </footer>
+          </article>
+
+          <!-- Microsoft Azure Card -->
+          <article id="card-azure" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Microsoft Azure</h2>
+                <span id="badge-azure" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline" data-design-text-token="label-sm">86% Match</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Seamless Entra ID integration, Azure App Service, and strong hybrid enterprise licensing benefits.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">~$1,230 / mo*</span>
+              <a href="../cost-calculator/CostCalculator.html" class="px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline hover:border-primary-accent font-label text-label-md transition-colors duration-state-change">Model in Calculator</a>
+            </footer>
+          </article>
+
+          <!-- Google Cloud Card -->
+          <article id="card-gcp" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Google Cloud</h2>
+                <span id="badge-gcp" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline" data-design-text-token="label-sm">89% Match</span>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Best-in-class Cloud Run serverless containers, GKE Autopilot, and transparent sustained-use pricing.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">~$1,190 / mo*</span>
+              <a href="../cost-calculator/CostCalculator.html" class="px-3 py-1.5 rounded bg-surface-container-high text-on-surface border border-outline hover:border-primary-accent font-label text-label-md transition-colors duration-state-change">Model in Calculator</a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Detailed Comparison Matrix -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Capability &amp; Pricing Matrix</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">* Illustrative monthly estimates for 16 vCPU / 64 GB RAM</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-md">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Dimension</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface"><span data-design-text-token="label-md">AWS (Recommended)</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface"><span data-design-text-token="label-md">Microsoft Azure</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface"><span data-design-text-token="label-md">Google Cloud</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Compute</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">EC2, ECS Fargate, Lambda</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Azure VMs, Container Apps, Functions</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Compute Engine, Cloud Run, GKE</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Storage</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">S3, EBS gp3, EFS</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Blob Storage, Managed Disks</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Cloud Storage, Persistent Disk</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Scalability</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-success"><span data-design-text-token="body-md">Global · 34 Regions</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Global · 60+ Regions</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Global · 40 Regions</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Management Complexity</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Moderate (granular IAM)</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Moderate (portal-centric)</span></td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-success"><span data-design-text-token="body-md">Low (streamlined projects)</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Estimated Pricing</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums"><span data-design-text-token="mono-md">~$1,280 / mo</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums"><span data-design-text-token="mono-md">~$1,230 / mo</span></td>
+                  <td class="px-4 py-3.5 font-mono text-mono-md text-on-surface tabular-nums"><span data-design-text-token="mono-md">~$1,190 / mo</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Drawer -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <aside class="relative z-10 w-64 bg-surface-container-low border-r border-outline-variant min-h-[1024px] p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-sm">
+          <span class="font-headline text-title-md text-on-surface">CloudWise</span>
+          <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="p-1 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Overview</a>
+          <a href="../cloud-advisor/CloudAdvisor.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Cloud Advisor</a>
+          <a href="../cost-calculator/CostCalculator.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Cost Calculator</a>
+          <a href="../provider-comparison/ProviderComparison.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-primary-container text-on-primary-container">Provider Comparison</a>
+          <a href="../history-page/HistoryPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">History</a>
+          <a href="../settings-page/SettingsPage.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-on-surface-variant">Settings</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('mobile-nav-toggle');
+      var closeBtn = document.getElementById('mobile-nav-close');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      var drawer = document.getElementById('mobile-drawer');
+      if (openBtn && drawer) {
+        openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+        backdrop.addEventListener('click', function () { drawer.hidden = true; });
+      }
+
+      var selector = document.getElementById('profile-selector');
+      selector.addEventListener('change', function () {
+        var winner = selector.value;
+        ['aws', 'azure', 'gcp'].forEach(function (p) {
+          var card = document.getElementById('card-' + p);
+          var badge = document.getElementById('badge-' + p);
+          if (p === winner) {
+            card.className = 'bg-surface-container border-2 border-success/60 rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full';
+            badge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success/30';
+            badge.textContent = 'Best Match · 94%';
+          } else {
+            card.className = 'bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full';
+            badge.className = 'font-label text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline';
+            badge.textContent = p === 'gcp' ? '89% Match' : '86% Match';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
